@@ -1,0 +1,28 @@
+[Task]
+URL 단축 서비스(URL Shortener)의 핵심 기능에 대한 테스트를 TDD 방식으로 작성해줘.
+
+[기능]
+- createShortUrl: 긴 URL을 짧은 키로 변환. (단, 동일한 URL 입력 시 기존에 생성된 동일한 키를 반환해야 함)
+- redirectToOriginal: 단축 키를 입력받아 원본 URL을 반환하고 리다이렉트 준비.
+- trackAccessCount: URL에 접근할 때마다 조회수(count)를 1씩 증가.
+- handleExpiration: 설정된 TTL(24시간)이 지난 URL은 접근 시 '만료됨' 에러를 반환.
+- validateUrlFormat: 입력된 긴 URL이 프로토콜(http/https)을 포함한 유효한 형식인지 검증.
+
+［데이터 구조］
+interface UrlMap {
+  shortKey: string;
+  originalUrl: string;
+  accessCount: number; 
+  expiresAt: Date; 
+  createdAt: Date; 
+}
+
+[테스트 원칙］
+- 각 함수당 최소 3개의 테스트 케이스
+- 정상 케이스 + 엣지 케이스 포함
+- describe/it 구조 사용
+- 한글 테스트 설명
+
+[ 기술 스택］
+- Next.js 최신버전 사용 (npx create-next-app@latest .) 실행
+- Shadcn 사용

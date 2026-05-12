@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Source Review Detailed View</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f2f3fd",
+                        "surface-container": "#ecedf7",
+                        "surface-container-high": "#e6e7f2",
+                        "on-secondary-container": "#405682",
+                        "on-tertiary-container": "#fffbff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e2ec",
+                        "primary-container": "#2170e4",
+                        "inverse-on-surface": "#eff0fa",
+                        "on-tertiary-fixed": "#311400",
+                        "error": "#ba1a1a",
+                        "on-secondary-fixed": "#001a42",
+                        "on-primary-container": "#fefcff",
+                        "secondary": "#495e8a",
+                        "outline": "#727785",
+                        "surface-tint": "#005ac2",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#d8e2ff",
+                        "surface-bright": "#f9f9ff",
+                        "primary-fixed-dim": "#adc6ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e1e2ec",
+                        "inverse-primary": "#adc6ff",
+                        "primary": "#0058be",
+                        "on-surface": "#191b23",
+                        "secondary-fixed-dim": "#b1c6f9",
+                        "tertiary-container": "#b75b00",
+                        "on-primary-fixed-variant": "#004395",
+                        "outline-variant": "#c2c6d6",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-secondary": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "on-secondary-fixed-variant": "#304671",
+                        "on-primary-fixed": "#001a42",
+                        "secondary-container": "#b6ccff",
+                        "on-surface-variant": "#424754",
+                        "tertiary": "#924700",
+                        "surface-dim": "#d8d9e3",
+                        "background": "#f9f9ff",
+                        "inverse-surface": "#2e3038",
+                        "error-container": "#ffdad6",
+                        "on-background": "#191b23",
+                        "on-primary": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "chat-max": "800px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "container-max": "1200px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Inter"],
+                        "h1": ["Inter"],
+                        "h2": ["Inter"],
+                        "display": ["Inter"],
+                        "mono-label": ["JetBrains Mono"],
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "h1": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+                        "h2": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+                        "display": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "mono-label": ["13px", { "lineHeight": "16px", "fontWeight": "500" }],
+                        "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-sm": ["14px", { "lineHeight": "20px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background flex min-h-screen overflow-hidden">
+<!-- SideNavBar (Hidden on Mobile, anchored to the left on Desktop) -->
+<nav class="hidden md:flex bg-surface-container-low h-full w-64 fixed left-0 top-0 flex-col p-md gap-sm border-r border-surface-dim z-20">
+<div class="mb-lg px-sm">
+<h2 class="font-h2 text-h2 font-extrabold text-on-surface">Review Analyst</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-xs">AI-Powered Shopping Insights</p>
+</div>
+<button class="bg-primary text-on-primary rounded-lg py-sm px-md flex items-center justify-center gap-sm mb-md hover:bg-primary/90 transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">add_box</span>
+<span class="font-label-caps text-label-caps">New Chat</span>
+</button>
+<div class="flex flex-col gap-xs flex-1">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">add_box</span>
+<span class="font-body-sm text-body-sm">New Chat</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm bg-secondary-container text-on-secondary-container rounded-lg font-semibold transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-body-sm text-body-sm">Recent Analysis</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">compare_arrows</span>
+<span class="font-body-sm text-body-sm">Product Comparison</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-body-sm text-body-sm">Saved Reviews</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-xs border-t border-surface-dim pt-md">
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-body-sm text-body-sm">Help</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all scale-95 active:scale-90" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-body-sm text-body-sm">Logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="flex-1 flex flex-col md:ml-64 w-full h-screen overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface shadow-sm docked full-width top-0 z-10 border-b border-surface-dim">
+<div class="flex justify-between items-center px-lg py-sm w-full max-w-container-max mx-auto">
+<h1 class="font-h1 text-h1 font-bold text-primary">Premium Wireless Earbuds Pro</h1>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer active:opacity-70 p-sm rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Canvas / Workspace -->
+<main class="flex-1 overflow-y-auto p-md md:p-lg">
+<div class="w-full max-w-chat-max mx-auto flex flex-col gap-md pb-xl">
+<!-- Back Navigation -->
+<div class="mb-sm">
+<button class="flex items-center gap-xs text-secondary hover:text-primary transition-colors py-xs px-sm -ml-sm rounded-lg hover:bg-surface-container-low cursor-pointer">
+<span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+<span class="font-body-sm text-body-sm font-semibold">Back to Analysis</span>
+</button>
+</div>
+<!-- Source Card Detailed View -->
+<article class="bg-surface-container-lowest rounded-xl border border-surface-variant p-lg md:p-xl shadow-[0_2px_4px_rgba(0,0,0,0.04)] flex flex-col gap-lg">
+<!-- Card Header: Metadata & Relevance -->
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-md border-b border-surface-variant pb-md">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-high border border-outline-variant shrink-0">
+<img alt="Author Profile" class="w-full h-full object-cover" data-alt="A close-up portrait photography of a young professional male with short dark hair and a subtle beard, wearing a casual gray crewneck sweater. The lighting is soft, natural daylight emphasizing a modern, approachable aesthetic. The background is slightly blurred with muted, light neutral tones fitting a clean UI palette." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSg3fpvUHLIQG2WIn9K63rN9MoaFZ6iDmA7zqJxYRtyHdw_0fh9LrFoLXHC_3H_WZBvdDkJWzTdI0r74PpkW-njiJijjaiEfQfN8hrmU2l9ZV29-x2RgoddR322kUVsIji7lLGy1Uaf8UbZRtCCt63UF0Ub1xFcEeg_29f6m0tXw7luR3WWnqfkCMp5uRUmv65p9Mai61GduVNGVwo4WnTvkM2mf8o-vjgyGoY_l2avXJ3nVUI3AIgd-NiuEXW7W1P3Cco6LOrUFr7"/>
+</div>
+<div class="flex flex-col">
+<span class="font-body-lg text-body-lg font-semibold text-on-surface flex items-center gap-xs">
+                                    Michael T.
+                                    <span class="material-symbols-outlined text-primary" style="font-size: 16px; font-variation-settings: 'FILL' 1;" title="Verified Purchaser">check_circle</span>
+</span>
+<span class="font-body-sm text-body-sm text-outline flex items-center gap-xs mt-[2px]">
+<span class="material-symbols-outlined" style="font-size: 16px;">calendar_today</span>
+                                    October 14, 2023
+                                </span>
+</div>
+</div>
+<div class="flex flex-row md:flex-col items-center md:items-end justify-between md:justify-start gap-sm w-full md:w-auto">
+<div class="bg-primary-container text-on-primary-container px-sm py-xs rounded-full flex items-center gap-xs border border-primary/20">
+<span class="material-symbols-outlined" style="font-size: 14px;">radar</span>
+<span class="font-label-caps text-label-caps">94% Relevance Match</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-xs bg-surface-container px-sm py-xs rounded-md">
+<span class="material-symbols-outlined" style="font-size: 16px;">storefront</span>
+                                Amazon Review
+                            </span>
+</div>
+</div>
+<!-- Core Review Content -->
+<div class="flex flex-col gap-sm">
+<div class="flex items-center gap-xs text-tertiary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star_half</span>
+<span class="font-mono-label text-mono-label text-on-surface ml-xs pt-[2px]">4.5 / 5.0</span>
+</div>
+<h3 class="font-h2 text-h2 text-on-surface mt-xs">Exceptional sound quality, but ANC could be slightly stronger for flights.</h3>
+<div class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mt-sm space-y-md">
+<p>I've been using the Premium Wireless Earbuds Pro for about three weeks now, primarily for my daily commute on the train and working in a somewhat noisy open-plan office. Right out of the box, the build quality feels substantial. The case has a satisfying matte finish that resists fingerprints, which is a nice touch compared to my previous glossy pair.</p>
+<p>The sound profile is where these really shine. The out-of-the-box EQ is surprisingly neutral but retains a punchy low-end that doesn't bleed into the mids. I listened to a variety of genres—from acoustic jazz to heavy electronic—and the instrument separation is phenomenal for earbuds in this price bracket.</p>
+<p>However, the Active Noise Cancellation (ANC), while excellent for low-frequency hums like an AC unit or train rumble, struggles slightly with sudden, high-pitched noises or loud nearby conversations. I took them on a short domestic flight, and while they definitely reduced cabin noise, I could still hear announcements clearly. It's not a dealbreaker, but worth noting if you're a frequent flyer looking for absolute silence.</p>
+<p>Battery life has met the advertised specs comfortably. I'm getting about 6 hours with ANC on, and the quick charge feature gave me enough juice for an hour's listening after just 10 minutes in the case. Overall, highly recommended for audiophiles, but maybe look elsewhere if supreme isolation is your absolute top priority.</p>
+</div>
+</div>
+<!-- AI Extraction Layer -->
+<div class="mt-md bg-surface-container-low rounded-lg p-md border border-surface-variant relative overflow-hidden">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary"></div>
+<div class="flex items-center gap-sm mb-sm text-primary">
+<span class="material-symbols-outlined" style="font-size: 20px;">memory</span>
+<h4 class="font-label-caps text-label-caps">AI Extraction Summary</h4>
+</div>
+<div class="flex flex-wrap gap-sm mb-md">
+<div class="bg-[#e8f5e9] text-[#1b5e20] px-sm py-[2px] rounded-full flex items-center gap-xs border border-[#c8e6c9]">
+<span class="material-symbols-outlined" style="font-size: 14px;">thumb_up</span>
+<span class="font-body-sm text-body-sm font-medium">Sound Quality</span>
+</div>
+<div class="bg-[#e8f5e9] text-[#1b5e20] px-sm py-[2px] rounded-full flex items-center gap-xs border border-[#c8e6c9]">
+<span class="material-symbols-outlined" style="font-size: 14px;">thumb_up</span>
+<span class="font-body-sm text-body-sm font-medium">Battery Life</span>
+</div>
+<div class="bg-[#e8f5e9] text-[#1b5e20] px-sm py-[2px] rounded-full flex items-center gap-xs border border-[#c8e6c9]">
+<span class="material-symbols-outlined" style="font-size: 14px;">thumb_up</span>
+<span class="font-body-sm text-body-sm font-medium">Build Quality</span>
+</div>
+<div class="bg-[#ffebee] text-[#b71c1c] px-sm py-[2px] rounded-full flex items-center gap-xs border border-[#ffcdd2]">
+<span class="material-symbols-outlined" style="font-size: 14px;">warning</span>
+<span class="font-body-sm text-body-sm font-medium">ANC Performance (High-Pitch)</span>
+</div>
+</div>
+<ul class="font-body-sm text-body-sm text-on-surface-variant space-y-xs ml-md list-disc marker:text-primary">
+<li>Verified neutral sound profile with distinct instrument separation.</li>
+<li>ANC effectiveness confirmed for low-frequencies, but weak against sudden/high-pitched sounds.</li>
+<li>Battery metrics align precisely with manufacturer claims (6 hours w/ ANC).</li>
+</ul>
+</div>
+</article>
+</div>
+</main>
+</div>
+</body></html>

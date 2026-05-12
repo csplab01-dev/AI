@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruby Kiwi - 자연이 선물한 붉은 달콤함</title>
+    <meta name="description" content="고당도 프리미엄 루비키위를 만나보세요. 붉은 과육과 풍부한 영양으로 건강과 맛을 동시에 잡았습니다.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">RUBY<span>KIWI</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">홈페이지</a></li>
+            <li><a href="#product">제품소개</a></li>
+            <li><a href="#story">브랜드 스토리</a></li>
+            <li><a href="#contact">문의하기</a></li>
+        </ul>
+        <div class="lang-switcher">
+            <a href="index.html" class="active">KR</a>
+            <a href="index_en.html">EN</a>
+        </div>
+        <button class="cta-btn buy-btn" style="padding: 0.6rem 1.5rem; font-size: 0.9rem;">구매하기</button>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>자연이 빚은 <span>루비의 유혹</span></h1>
+            <p>단순한 키위가 아닙니다. 붉은빛 과육 속에 숨겨진 폭발적인 달콤함과<br> 비타민의 정수를 경험하세요.</p>
+            <div class="hero-btns">
+                <button class="cta-btn">지금 바로 만나보기</button>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="hero.png" alt="프리미엄 루비키위 메인 이미지">
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="product">
+        <div class="section-title">
+            <h2>Why Ruby Kiwi?</h2>
+            <p>루비키위만이 가진 특별한 세 가지 매력</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">✨</span>
+                <h3>압도적인 당도</h3>
+                <p>일반 키위보다 20% 이상 높은 브릭스(Brix)로 입안 가득 퍼지는 진한 달콤함을 선사합니다.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">❤️</span>
+                <h3>항산화 루비 과육</h3>
+                <p>붉은 과육의 안토시아닌 성분이 함유되어 맛은 물론 건강까지 생각하는 프리미엄 과일입니다.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🥝</span>
+                <h3>부드러운 식감</h3>
+                <p>껍질이 얇고 과육이 매우 부드러워 아이들도 어르신들도 부담 없이 즐기기에 최고입니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Section -->
+    <section class="story" id="story">
+        <div class="story-image">
+            <div
+                style="background: var(--accent-green); height: 400px; border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 5rem;">
+                🌿</div>
+        </div>
+        <div class="story-content">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1.5rem;">가장 완벽한 순간을 향한 여정</h2>
+            <p style="margin-bottom: 1.5rem; font-size: 1.1rem; color: #555;">루비키위는 한정된 지역에서만 정성스럽게 재배됩니다. 최적의 일조량과 토양
+                상태를 고집하며, 수확 직후 가장 신선한 상태로 여러분의 식탁까지 배달됩니다.</p>
+            <p style="font-size: 1.1rem; color: #555;">우리는 단순한 과일 판매를 넘어, 자연의 생명력을 그대로 전달하는 것을 철학으로 삼습니다.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="contact-container">
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">궁금한 점이 있으신가요?</h2>
+            <p style="margin-bottom: 2rem;">대량 구매 문의 및 파트너십 제안은 언제든 환영합니다.</p>
+            <form style="display: flex; flex-direction: column; gap: 1rem; text-align: left;">
+                <input type="text" placeholder="성함" style="padding: 1rem; border: 1px solid #ddd; border-radius: 8px;">
+                <input type="email" placeholder="이메일"
+                    style="padding: 1rem; border: 1px solid #ddd; border-radius: 8px;">
+                <textarea placeholder="문의 내용"
+                    style="padding: 1rem; border: 1px solid #ddd; border-radius: 8px; min-height: 150px;"></textarea>
+                <button type="submit" class="cta-btn" style="width: 100%;">메시지 보내기</button>
+            </form>
+        </div>
+    </section>
+
+    <footer style="padding: 50px 8%; background: var(--text-dark); color: white; text-align: center;">
+        <p>&copy; 2026 Ruby Kiwi Co. All rights reserved.</p>
+    </footer>
+
+    <!-- Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

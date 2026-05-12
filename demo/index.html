@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="K-POP의 세계로 초대합니다. 전 세계를 매료시킨 한국 대중음악의 역사, 아티스트, 그리고 글로벌 영향력을 확인해보세요.">
+    <title>K-POP: The Global Phenomenon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0062ff',
+                        secondary: '#00d4ff',
+                        accent: '#7000ff',
+                        dark: '#f8fafc',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'blob': 'blob 20s infinite alternate',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass {
+                @apply bg-white/60 backdrop-blur-3xl border border-white/40;
+            }
+            .text-gradient {
+                @apply bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-primary to-accent;
+            }
+            .neon-shadow {
+                box-shadow: 0 10px 30px rgba(0, 98, 255, 0.15);
+            }
+        }
+    </style>
+</head>
+<body class="bg-dark text-slate-900 selection:bg-primary/10 overflow-x-hidden">
+    <!-- Background Blobs -->
+    <div class="fixed top-0 -left-4 w-[600px] h-[600px] bg-primary/10 rounded-full mix-blend-multiply filter blur-[120px] animate-blob z-[-1]"></div>
+    <div class="fixed top-0 -right-4 w-[600px] h-[600px] bg-accent/10 rounded-full mix-blend-multiply filter blur-[120px] animate-blob animation-delay-2000 z-[-1]"></div>
+    <div class="fixed -bottom-8 left-20 w-[600px] h-[600px] bg-secondary/10 rounded-full mix-blend-multiply filter blur-[120px] animate-blob animation-delay-4000 z-[-1]"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-6 left-1/2 -translate-x-1/2 w-[90%] max-w-6xl z-50 glass rounded-full px-8 py-4 flex justify-between items-center shadow-xl shadow-slate-200/50">
+        <div class="flex items-center gap-3">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/Flag_of_South_Korea.svg" alt="South Korea Flag" class="w-8 h-auto rounded shadow-sm">
+            <div class="text-2xl font-extrabold tracking-tighter bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
+                K-WAVE
+            </div>
+        </div>
+        <div class="hidden md:flex gap-10 text-xs font-bold uppercase tracking-widest text-slate-500">
+            <a href="#about" class="hover:text-secondary transition-colors">About</a>
+            <a href="#impact" class="hover:text-secondary transition-colors">Impact</a>
+            <a href="#artists" class="hover:text-secondary transition-colors">Artists</a>
+            <a href="#future" class="hover:text-secondary transition-colors">Future</a>
+        </div>
+        <button class="bg-primary hover:bg-blue-600 px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest transition-all hover:scale-105 active:scale-95 shadow-lg shadow-primary/20">
+            Join Club
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative min-h-screen flex items-center px-[5%] pt-20">
+        <div class="max-w-3xl z-10">
+            <span class="inline-block px-4 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary text-[10px] font-bold uppercase tracking-[0.2em] mb-6">
+                Next Generation Culture
+            </span>
+            <h1 class="text-6xl md:text-8xl font-black leading-[0.9] mb-8 text-gradient">
+                Korea's <br> Global Wave
+            </h1>
+            <p class="text-lg md:text-xl text-slate-600 mb-10 max-w-xl leading-relaxed">
+                전 세계의 심장을 울리는 K-POP. 단순한 음악을 넘어 하나의 글로벌 문화 현상이 된 한국 대중음악의 다채로운 매력을 경험해보세요.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <button class="px-8 py-4 bg-primary rounded-2xl font-bold hover:bg-blue-600 transition-all hover:-translate-y-1 shadow-xl shadow-primary/30">
+                    지금 탐험하기
+                </button>
+                <button class="px-8 py-4 glass rounded-2xl font-bold hover:bg-white transition-all shadow-lg">
+                    더 알아보기
+                </button>
+            </div>
+        </div>
+        <div class="absolute right-[-5%] top-1/2 -translate-y-1/2 w-3/5 h-4/5 hidden lg:block">
+            <div class="relative w-full h-full rounded-[40px] overflow-hidden border border-white/5 shadow-2xl">
+                <img src="hero.png" alt="K-POP Hero" class="w-full h-full object-cover scale-110 hover:scale-100 transition-transform duration-[20s]">
+                <div class="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-dark/80"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-32 px-[5%]">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-6xl font-black mb-4 text-slate-900">What is K-POP?</h2>
+            <p class="text-slate-500 font-medium">전 세계가 주목하는 K-POP의 세 가지 핵심 가치</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="card group p-10 glass rounded-[32px] hover:bg-white transition-all duration-500 hover:-translate-y-4 shadow-xl shadow-slate-200/50">
+                <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-primary">완벽한 퍼포먼스</h3>
+                <p class="text-slate-600 leading-relaxed">수년간의 혹독한 트레이닝을 거친 아티스트들이 선보이는 칼군무와 파워풀한 무대는 독보적인 정체성입니다.</p>
+            </div>
+            <div class="card group p-10 glass rounded-[32px] hover:bg-white transition-all duration-500 hover:-translate-y-4 shadow-xl shadow-slate-200/50">
+                <div class="w-16 h-16 bg-accent/10 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.172-1.172a4 4 0 115.656 5.656L15 13"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-primary">글로벌 트렌드</h3>
+                <p class="text-slate-600 leading-relaxed">패션, 비주얼, 그리고 최첨단 영상미가 결합된 콘텐츠는 전 세계 크리에이티브 산업의 기준이 됩니다.</p>
+            </div>
+            <div class="card group p-10 glass rounded-[32px] hover:bg-white transition-all duration-500 hover:-translate-y-4 shadow-xl shadow-slate-200/50">
+                <div class="w-16 h-16 bg-secondary/10 rounded-2xl flex items-center justify-center mb-8 group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 text-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                </div>
+                <h3 class="text-2xl font-bold mb-4 text-primary">팬덤 문화</h3>
+                <p class="text-slate-600 leading-relaxed">단순한 소비자를 넘어 아티스트와 함께 성장하는 강력한 팬덤은 K-POP의 핵심 원동력입니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="impact" class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-primary/5 -skew-y-3 scale-110"></div>
+        <div class="relative flex flex-wrap justify-around gap-12 px-[5%]">
+            <div class="card stat-item text-center">
+                <span class="block text-6xl md:text-7xl font-black text-primary neon-shadow mb-2">100B+</span>
+                <span class="text-xs font-bold uppercase tracking-[0.3em] text-slate-400">Global Streams</span>
+            </div>
+            <div class="card stat-item text-center">
+                <span class="block text-6xl md:text-7xl font-black text-primary neon-shadow mb-2">#1</span>
+                <span class="text-xs font-bold uppercase tracking-[0.3em] text-slate-400">Billboard Charts</span>
+            </div>
+            <div class="card stat-item text-center">
+                <span class="block text-6xl md:text-7xl font-black text-primary neon-shadow mb-2">190+</span>
+                <span class="text-xs font-bold uppercase tracking-[0.3em] text-slate-400">Countries reached</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Section -->
+    <section id="performance" class="performance py-32 px-[5%] grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+        <div class="relative group">
+            <div class="absolute -inset-4 bg-gradient-to-r from-primary to-accent rounded-[40px] opacity-20 blur-2xl group-hover:opacity-40 transition-opacity"></div>
+            <img src="performance.png" alt="K-POP Performance" class="relative rounded-[32px] w-full shadow-2xl border border-white/10">
+        </div>
+        <div>
+            <h2 class="text-4xl md:text-6xl font-black mb-8 leading-tight text-slate-900">무대 위의 예술,<br><span class="text-primary">종합 예술 콘텐츠</span></h2>
+            <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+                K-POP은 단순히 듣는 음악이 아닙니다. 보는 음악으로서의 가치를 극대화하며, 최첨단 기술과 예술적 감각이 조화를 이루는 종합 예술 콘텐츠입니다.
+            </p>
+            <p class="text-lg text-slate-600 mb-10 leading-relaxed">
+                매년 수많은 신인 그룹들이 데뷔하며 새로운 장르와 컨셉을 시도하고 있으며, 이는 전 세계 팬들에게 끊임없는 즐거움을 선사합니다.
+            </p>
+            <button class="px-10 py-4 bg-primary text-white rounded-2xl font-bold hover:bg-blue-600 transition-all flex items-center gap-4 shadow-xl shadow-primary/20">
+                공연 일정 보기
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- News & Trends Section -->
+    <section id="news" class="py-32 px-[5%] bg-slate-50/50">
+        <div class="text-center mb-16">
+            <span class="text-primary font-bold uppercase tracking-widest text-[10px] mb-4 block">April 2026 Updates</span>
+            <h2 class="text-4xl md:text-5xl font-black text-slate-900">Trending Now</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- News Item 1 -->
+            <div class="card group glass p-6 rounded-3xl hover:bg-white transition-all shadow-md">
+                <div class="text-[10px] font-bold text-primary mb-2 uppercase">World Tour</div>
+                <h4 class="font-bold text-slate-900 mb-3 leading-snug">BTS 'ARIRANG 2026' 월드 투어 플로리다 상륙</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">방탄소년단이 탬파 레이몬드 제임스 스타디움에서 수만 명의 팬들과 함께 월드 투어의 열기를 이어가고 있습니다.</p>
+            </div>
+            <!-- News Item 2 -->
+            <div class="card group glass p-6 rounded-3xl hover:bg-white transition-all shadow-md">
+                <div class="text-[10px] font-bold text-accent mb-2 uppercase">Festival</div>
+                <h4 class="font-bold text-slate-900 mb-3 leading-snug">BIGBANG, 코첼라 무대 화려한 귀환</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">지드래곤, 태양, 대성이 코첼라 메인 스테이지를 장악하며 2세대 K-POP 제왕의 건재함을 전 세계에 알렸습니다.</p>
+            </div>
+            <!-- News Item 3 -->
+            <div class="card group glass p-6 rounded-3xl hover:bg-white transition-all shadow-md">
+                <div class="text-[10px] font-bold text-secondary mb-2 uppercase">Industry Trend</div>
+                <h4 class="font-bold text-slate-900 mb-3 leading-snug">'앨범 익스피리언스' 트렌드 확산</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">단순한 타이틀곡 소비를 넘어 앨범 전체를 하나의 서사로 감상하는 팬덤 문화가 새로운 주류로 자리 잡았습니다.</p>
+            </div>
+            <!-- News Item 4 -->
+            <div class="card group glass p-6 rounded-3xl hover:bg-white transition-all shadow-md">
+                <div class="text-[10px] font-bold text-primary mb-2 uppercase">Global Chart</div>
+                <h4 class="font-bold text-slate-900 mb-3 leading-snug">IVE, 'Show What I Am' 투어로 글로벌 차트 점령</h4>
+                <p class="text-xs text-slate-500 leading-relaxed">아이브가 오사카와 마닐라 공연을 성료하며 글로벌 '프리미엄 이지리스닝' 열풍을 주도하고 있습니다.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-white/5 px-[5%] text-center">
+        <div class="text-2xl font-black mb-8 text-gradient">K-WAVE</div>
+        <p class="text-slate-500 text-sm">&copy; 2026 K-WAVE. Designed with passion for K-POP Phenomenon.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
